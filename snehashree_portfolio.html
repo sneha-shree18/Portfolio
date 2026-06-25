@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Snehashree C — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --indigo:#3D2E8F;
+  --indigo-light:#5B46C1;
+  --indigo-pale:#EEE9FF;
+  --coral:#E85D3A;
+  --coral-light:#FF7A5C;
+  --coral-pale:#FFF0EC;
+  --navy:#0F0A2E;
+  --text:#1A1230;
+  --text-mid:#4B4466;
+  --text-soft:#8B85A8;
+  --bg:#FAFAF8;
+  --white:#FFFFFF;
+  --border:#E8E4F4;
+  --radius:14px;
+  --radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5vw;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,250,248,0.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--border)}
+.nav-logo{font-weight:800;font-size:1rem;color:var(--indigo);letter-spacing:-.02em}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--text-mid);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--indigo)}
+.nav-cta{background:var(--indigo);color:#fff;padding:7px 18px;border-radius:50px;font-size:.82rem;font-weight:600;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--indigo-light)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);padding:1.5rem 5vw;z-index:99;flex-direction:column;gap:16px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text-mid);text-decoration:none;font-weight:500;font-size:1rem}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:80px 5vw 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#F5F0FF 0%,#FFF5F2 60%,#FAFAF8 100%);z-index:0}
+.hero-circle-1{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(93,70,193,.08) 0%,transparent 70%);top:-100px;right:-100px;z-index:0}
+.hero-circle-2{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(232,93,58,.07) 0%,transparent 70%);bottom:50px;left:5%;z-index:0}
+.hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--indigo-pale);color:var(--indigo);padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1.4rem}
+.hero-badge span{width:7px;height:7px;border-radius:50%;background:var(--coral);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+.hero-name{font-family:'Instrument Serif',serif;font-size:clamp(2.8rem,6vw,4.8rem);line-height:1.05;color:var(--navy);margin-bottom:.6rem;letter-spacing:-.02em}
+.hero-name em{font-style:italic;color:var(--indigo-light)}
+.hero-tagline{font-size:1.05rem;color:var(--text-mid);max-width:480px;margin-bottom:2rem;line-height:1.75}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-primary{background:var(--indigo);color:#fff;padding:12px 26px;border-radius:50px;font-weight:600;font-size:.9rem;text-decoration:none;transition:background .2s,transform .15s;display:inline-block}
+.btn-primary:hover{background:var(--indigo-light);transform:translateY(-1px)}
+.btn-outline{border:1.5px solid var(--indigo);color:var(--indigo);padding:12px 26px;border-radius:50px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-outline:hover{background:var(--indigo-pale);transform:translateY(-1px)}
+.hero-contacts{display:flex;flex-wrap:wrap;gap:10px}
+.contact-chip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--border);border-radius:50px;padding:6px 14px;font-size:.78rem;color:var(--text-mid);text-decoration:none;transition:border-color .2s,color .2s}
+.contact-chip:hover{border-color:var(--indigo);color:var(--indigo)}
+.contact-chip svg{width:14px;height:14px;flex-shrink:0}
+.hero-visual{display:flex;flex-direction:column;gap:16px}
+.hero-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0}
+.hero-card.accent-indigo::before{background:var(--indigo)}
+.hero-card.accent-coral::before{background:var(--coral)}
+.card-label{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);margin-bottom:.8rem}
+.skills-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--indigo-pale);color:var(--indigo);padding:5px 13px;border-radius:50px;font-size:.78rem;font-weight:600}
+.chip.coral{background:var(--coral-pale);color:var(--coral)}
+.stat-row{display:flex;gap:20px}
+.stat{text-align:center;flex:1}
+.stat-num{font-family:'Instrument Serif',serif;font-size:1.9rem;color:var(--indigo);line-height:1}
+.stat-label{font-size:.72rem;color:var(--text-soft);margin-top:4px}
+
+/* ── SECTIONS GENERAL ── */
+section{padding:80px 5vw}
+.container{max-width:1100px;margin:0 auto}
+.section-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:.6rem}
+.section-title{font-family:'Instrument Serif',serif;font-size:clamp(2rem,4vw,2.8rem);color:var(--navy);line-height:1.15;margin-bottom:.8rem}
+.section-sub{font-size:1rem;color:var(--text-mid);max-width:560px;line-height:1.75}
+.section-header{margin-bottom:3rem}
+
+/* ── ABOUT ── */
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-text p{color:var(--text-mid);line-height:1.85;margin-bottom:1rem;font-size:.97rem}
+.about-text p:last-child{margin-bottom:0}
+.about-highlights{display:flex;flex-direction:column;gap:16px}
+.highlight-item{display:flex;align-items:flex-start;gap:14px;padding:1rem 1.2rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg)}
+.highlight-icon{width:38px;height:38px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.highlight-icon.indigo{background:var(--indigo-pale)}
+.highlight-icon.coral{background:var(--coral-pale)}
+.highlight-icon svg{width:18px;height:18px}
+.highlight-icon.indigo svg{stroke:var(--indigo)}
+.highlight-icon.coral svg{stroke:var(--coral)}
+.highlight-body h4{font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.highlight-body p{font-size:.8rem;color:var(--text-soft);line-height:1.5}
+
+/* ── EDUCATION ── */
+#education{background:var(--bg)}
+.edu-timeline{position:relative;padding-left:30px}
+.edu-timeline::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--border)}
+.edu-item{position:relative;margin-bottom:2rem}
+.edu-item:last-child{margin-bottom:0}
+.edu-dot{position:absolute;left:-25px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--white);border:2.5px solid var(--indigo);z-index:1}
+.edu-item.active .edu-dot{background:var(--indigo)}
+.edu-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem 1.6rem}
+.edu-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:.5rem}
+.edu-school{font-weight:700;font-size:.97rem;color:var(--text)}
+.edu-badge{background:var(--indigo-pale);color:var(--indigo);padding:3px 12px;border-radius:50px;font-size:.73rem;font-weight:700;white-space:nowrap}
+.edu-badge.current{background:var(--coral-pale);color:var(--coral)}
+.edu-degree{font-size:.85rem;color:var(--text-mid);margin-bottom:.3rem}
+.edu-years{font-size:.8rem;color:var(--text-soft)}
+
+/* ── SKILLS ── */
+#skills{background:var(--white)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.skill-group{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem}
+.skill-group-title{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.skill-group-title span{width:8px;height:8px;border-radius:50%;display:inline-block}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:5px 12px;font-size:.8rem;font-weight:500;color:var(--text-mid)}
+.skill-bar-list{display:flex;flex-direction:column;gap:10px}
+.skill-bar-item label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-mid);margin-bottom:5px;font-weight:500}
+.bar-track{height:6px;background:var(--border);border-radius:50px;overflow:hidden}
+.bar-fill{height:100%;border-radius:50px;background:var(--indigo);transition:width 1s ease}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg)}
+.projects-note{background:var(--indigo-pale);border:1px solid #D4C9F8;border-radius:var(--radius);padding:1.2rem 1.5rem;margin-bottom:2rem;display:flex;gap:12px;align-items:flex-start}
+.projects-note svg{width:18px;height:18px;stroke:var(--indigo);flex-shrink:0;margin-top:2px}
+.projects-note p{font-size:.87rem;color:var(--indigo);line-height:1.6}
+.projects-note strong{font-weight:700}
+.coming-soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.project-placeholder{border:1.5px dashed var(--border);border-radius:var(--radius);padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;min-height:180px}
+.project-placeholder .icon-wrap{width:48px;height:48px;border-radius:var(--radius-sm);background:var(--indigo-pale);display:flex;align-items:center;justify-content:center}
+.project-placeholder .icon-wrap svg{width:22px;height:22px;stroke:var(--indigo)}
+.project-placeholder h4{font-size:.92rem;font-weight:700;color:var(--text)}
+.project-placeholder p{font-size:.8rem;color:var(--text-soft);line-height:1.5}
+.lang-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lang-chip{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:50px;background:var(--coral-pale);color:var(--coral)}
+
+/* ── ACHIEVEMENTS ── */
+#achievements{background:var(--white)}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.achievement-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;display:flex;gap:16px;align-items:flex-start;transition:border-color .2s,transform .2s}
+.achievement-card:hover{border-color:var(--indigo);transform:translateY(-2px)}
+.ach-icon{width:46px;height:46px;border-radius:var(--radius-sm);background:var(--indigo-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ach-icon svg{width:22px;height:22px;stroke:var(--indigo)}
+.ach-icon.coral{background:var(--coral-pale)}
+.ach-icon.coral svg{stroke:var(--coral)}
+.ach-body h3{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.35rem}
+.ach-body p{font-size:.82rem;color:var(--text-mid);line-height:1.6}
+
+/* ── CONTACT ── */
+#contact{background:linear-gradient(135deg,var(--navy) 0%,#2A1670 100%);color:#fff;position:relative;overflow:hidden}
+#contact .bg-circle{position:absolute;border-radius:50%;background:rgba(255,255,255,.03)}
+#contact .bg-circle.c1{width:400px;height:400px;top:-100px;right:-80px}
+#contact .bg-circle.c2{width:250px;height:250px;bottom:-50px;left:10%}
+.contact-inner{position:relative;z-index:1;text-align:center;max-width:700px;margin:0 auto}
+#contact .section-eyebrow{color:var(--coral-light)}
+#contact .section-title{color:#fff}
+#contact .section-sub{color:rgba(255,255,255,.65);margin:0 auto 2.5rem}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:3rem}
+.contact-link-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:50px;font-size:.88rem;font-weight:600;text-decoration:none;transition:all .2s}
+.contact-link-btn.email{background:var(--coral);color:#fff}
+.contact-link-btn.email:hover{background:var(--coral-light)}
+.contact-link-btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.contact-link-btn.ghost:hover{background:rgba(255,255,255,.18)}
+.contact-link-btn svg{width:17px;height:17px;flex-shrink:0}
+.contact-info-row{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.c-info-item{display:flex;align-items:center;gap:8px;font-size:.85rem;color:rgba(255,255,255,.55)}
+.c-info-item svg{width:16px;height:16px;stroke:rgba(255,255,255,.4)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:28px 5vw;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-name{font-family:'Instrument Serif',serif;font-size:1.1rem;color:rgba(255,255,255,.8)}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.35)}
+.footer-links{display:flex;gap:16px}
+.footer-links a{color:rgba(255,255,255,.35);font-size:.78rem;text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:rgba(255,255,255,.7)}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:36px}
+  .hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:680px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-visual{grid-template-columns:1fr}
+  .hero-card:last-child{display:none}
+  section{padding:56px 5vw}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">SC</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Get in touch</a>
+  <div class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#achievements" onclick="closeMobile()">Achievements</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circle-1"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span></span>Open to Opportunities</div>
+      <h1 class="hero-name">Sneha&shy;shree <em>C</em></h1>
+      <p class="hero-tagline">First-year Computer Science student at Reva University — passionate about building, problem-solving, and growing into a future software engineer.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Say hello</a>
+        <a href="#skills" class="btn-outline">View my skills</a>
+      </div>
+      <div class="hero-contacts">
+        <a href="mailto:snehashree728@gmail.com" class="contact-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          snehashree728@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/sneha-shree-a786bb383/" target="_blank" class="contact-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/sneha-shree18" target="_blank" class="contact-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          sneha-shree18
+        </a>
+        <a href="tel:9148018643" class="contact-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.6 2.19h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 91480 18643
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card accent-indigo">
+        <div class="card-label">Languages</div>
+        <div class="skills-chips">
+          <span class="chip">C</span>
+          <span class="chip">C++</span>
+          <span class="chip">Python</span>
+          <span class="chip">HTML</span>
+        </div>
+      </div>
+      <div class="hero-card accent-coral">
+        <div class="card-label">Currently studying</div>
+        <div style="font-weight:700;font-size:.97rem;color:var(--text);margin-bottom:4px">B.Tech CSE</div>
+        <div style="font-size:.82rem;color:var(--text-soft)">Reva University · 2025–2029</div>
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <div class="stat"><div class="stat-num">1st</div><div class="stat-label">Year</div></div>
+          <div class="stat"><div class="stat-num">2nd</div><div class="stat-label">Semester</div></div>
+          <div class="stat"><div class="stat-num">4</div><div class="stat-label">Languages</div></div>
+        </div>
+      </div>
+      <div class="hero-card accent-indigo" style="grid-column:1/-1">
+        <div class="card-label">Interests &amp; Hobbies</div>
+        <div class="skills-chips">
+          <span class="chip coral">Dancing</span>
+          <span class="chip coral">Painting</span>
+          <span class="chip coral">Reading</span>
+          <span class="chip">Problem Solving</span>
+          <span class="chip">Hackathons</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">About me</div>
+      <h2 class="section-title">More than just a student</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Hi, I'm Snehashree — a first-year Computer Science Engineering student at Reva University, Bengaluru. I'm driven by curiosity and a genuine love for technology, logic, and creative thinking.</p>
+        <p>My programming journey started with C and has grown to include C++, Python, and HTML. I enjoy working in Visual Studio Code, managing version history with GitHub, and collaborating using Google Workspace tools.</p>
+        <p>Beyond academics, I participated in a 24-hour hackathon — an experience that taught me rapid prototyping, teamwork under pressure, and creative problem-solving like nothing else could.</p>
+        <p>When I'm not coding, I'm dancing, painting, or lost in a good novel. I believe the best engineers are creative thinkers first — and I try to bring that energy into everything I build.</p>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-item">
+          <div class="highlight-icon indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div class="highlight-body">
+            <h4>Reva University</h4>
+            <p>B.Tech CSE, Class of 2029 — 1st year, 2nd semester</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon coral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="highlight-body">
+            <h4>24-Hour Hackathon</h4>
+            <p>Competed and collaborated in a time-pressured team environment</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="highlight-body">
+            <h4>4 Programming Languages</h4>
+            <p>C, C++, Python, and HTML — with more on the horizon</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon coral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="highlight-body">
+            <h4>Creative by nature</h4>
+            <p>Dancer, painter, and reader — creativity fuels my technical thinking</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Education</div>
+      <h2 class="section-title">My academic journey</h2>
+    </div>
+    <div class="edu-timeline reveal">
+      <div class="edu-item active">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-card-top">
+            <div class="edu-school">Reva University, Bengaluru</div>
+            <span class="edu-badge current">Current</span>
+          </div>
+          <div class="edu-degree">B.Tech — Computer Science Engineering (CSE)</div>
+          <div class="edu-years">2025 – 2029 (Expected)</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-card-top">
+            <div class="edu-school">Adhyayana Pre-University College</div>
+            <span class="edu-badge">Completed</span>
+          </div>
+          <div class="edu-degree">Pre-University Certificate — Science Stream</div>
+          <div class="edu-years">2023 – 2025</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-card">
+          <div class="edu-card-top">
+            <div class="edu-school">Seshadripuram Higher Primary &amp; High School</div>
+            <span class="edu-badge">Completed</span>
+          </div>
+          <div class="edu-degree">Primary &amp; Secondary Schooling</div>
+          <div class="edu-years">2011 – 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Skills</div>
+      <h2 class="section-title">What I work with</h2>
+      <p class="section-sub">A growing toolkit across languages, tools, and soft skills — with plenty more to learn.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <div class="skill-group-title"><span style="background:var(--indigo)"></span>Programming Languages</div>
+        <div class="skill-bar-list">
+          <div class="skill-bar-item"><label><span>C</span><span>Beginner–Intermediate</span></label><div class="bar-track"><div class="bar-fill" data-w="60"></div></div></div>
+          <div class="skill-bar-item"><label><span>C++</span><span>Beginner</span></label><div class="bar-track"><div class="bar-fill" data-w="40"></div></div></div>
+          <div class="skill-bar-item"><label><span>Python</span><span>Beginner</span></label><div class="bar-track"><div class="bar-fill" data-w="45"></div></div></div>
+          <div class="skill-bar-item"><label><span>HTML</span><span>Beginner–Intermediate</span></label><div class="bar-track"><div class="bar-fill" data-w="55"></div></div></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title"><span style="background:var(--coral)"></span>Tools &amp; Technologies</div>
+        <div class="skill-tags" style="margin-bottom:12px">
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Visual Studio Code</span>
+          <span class="skill-tag">Google Workspace</span>
+        </div>
+        <div class="skill-group-title" style="margin-top:12px"><span style="background:var(--indigo)"></span>Productivity</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MS Word</span>
+          <span class="skill-tag">MS PowerPoint</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title"><span style="background:var(--coral)"></span>Core Competencies</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Analytical Thinking</span>
+          <span class="skill-tag">Teamwork</span>
+          <span class="skill-tag">Rapid Prototyping</span>
+          <span class="skill-tag">Communication</span>
+          <span class="skill-tag">Creativity</span>
+          <span class="skill-tag">Time Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Projects</div>
+      <h2 class="section-title">Building things that matter</h2>
+    </div>
+    <div class="projects-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p><strong>Projects coming soon!</strong> As a first-year student, I'm actively building my first personal projects using C, Python, and HTML. Check back here — or watch my <a href="https://github.com/sneha-shree18" target="_blank" style="color:var(--indigo);font-weight:600">GitHub profile</a> for updates.</p>
+    </div>
+    <div class="coming-soon-grid reveal">
+      <div class="project-placeholder">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h4>Web Project</h4>
+        <p>A beginner-friendly HTML/CSS site — coming soon</p>
+        <div class="lang-chips"><span class="lang-chip">HTML</span><span class="lang-chip">CSS</span></div>
+      </div>
+      <div class="project-placeholder">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h4>Python Script</h4>
+        <p>A utility tool or automation script — in progress</p>
+        <div class="lang-chips"><span class="lang-chip">Python</span></div>
+      </div>
+      <div class="project-placeholder">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg></div>
+        <h4>Hackathon Build</h4>
+        <p>Prototype from my 24-hour hackathon experience</p>
+        <div class="lang-chips"><span class="lang-chip">C</span><span class="lang-chip">Python</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Achievements &amp; Activities</div>
+      <h2 class="section-title">Milestones so far</h2>
+    </div>
+    <div class="achievements-grid reveal">
+      <div class="achievement-card">
+        <div class="ach-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="ach-body">
+          <h3>24-Hour Hackathon</h3>
+          <p>Collaborated with a team to design and develop a technology solution in a competitive, time-constrained environment — strengthening rapid prototyping and teamwork skills.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon coral">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <div class="ach-body">
+          <h3>Multi-Disciplinary Creator</h3>
+          <p>Classical dancer, visual artist, and avid reader — pursuing diverse creative disciplines that build adaptability, focus, and a unique perspective on design and problem-solving.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="ach-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div class="ach-body">
+          <h3>Enrolled at Reva University</h3>
+          <p>Successfully admitted to the B.Tech Computer Science Engineering program at Reva University, Bengaluru — a competitive programme with strong industry connections.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="bg-circle c1"></div>
+  <div class="bg-circle c2"></div>
+  <div class="container">
+    <div class="contact-inner reveal">
+      <div class="section-eyebrow">Contact</div>
+      <h2 class="section-title">Let's connect</h2>
+      <p class="section-sub">I'm always open to collaborations, learning opportunities, and interesting conversations. Don't hesitate to reach out!</p>
+      <div class="contact-links">
+        <a href="mailto:snehashree728@gmail.com" class="contact-link-btn email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          Send me an email
+        </a>
+        <a href="https://www.linkedin.com/in/sneha-shree-a786bb383/" target="_blank" class="contact-link-btn ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/sneha-shree18" target="_blank" class="contact-link-btn ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+      <div class="contact-info-row">
+        <div class="c-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.6 2.19h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 91480 18643
+        </div>
+        <div class="c-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Bengaluru, Karnataka, India
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">Snehashree C</div>
+    <div class="footer-copy">© 2025 Snehashree C · Built with passion</div>
+    <div class="footer-links">
+      <a href="mailto:snehashree728@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/sneha-shree-a786bb383/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/sneha-shree18" target="_blank">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>10);
+});
+
+// Hamburger
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// Reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Animate skill bars when visible
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.bar-fill').forEach(bar=>{
+        bar.style.width=bar.dataset.w+'%';
+      });
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.skill-group').forEach(el=>barObs.observe(el));
+// Init bars at 0
+document.querySelectorAll('.bar-fill').forEach(b=>b.style.width='0');
+</script>
+</body>
+</html>
