@@ -1,0 +1,45 @@
+Prompt 1 — Resume Request
+I am a 19-year-old B.Tech Computer Science Engineering student currently studying in 1st Year, 2nd Semester.
+
+I need a professional, ATS-friendly one-page resume suitable for a first-year engineering student.
+Before creating the resume, ask me for any information that is missing.
+Include the following sections:
+
+Full Name — Snehashree C
+Contact Information — Phone: 9148018643, Email: snehashree728@gmail.com, LinkedIn: Sneha shree, GitHub: sneha-shree18
+Professional Summary / Career Objective — Currently studying B.Tech in CSE at Reva University
+Education:
+
+Seshadripuram Higher Primary & High School — 2011 to 2023
+Adhyayana Pre-University College — 2023 to 2025
+Reva University — 2025 to 2029 (expected)
+
+
+Technical Skills — MS Word, MS PowerPoint, Problem Solving
+Programming Languages — C, C++, Python, HTML
+Tools & Technologies — GitHub, Visual Studio Code, Google Workspace
+Extracurricular Activities — Participated in a 24-hour hackathon
+Hobbies — Dancing, painting, reading novels
+
+Since I am a first-year student and may not have internships, work experience, or major projects yet, 
+make the resume look professional without inventing any false information. Use strong action-oriented language and ATS-friendly formatting.
+
+Make the final resume clean, modern, and limited to one page.
+
+
+Prompt 2 — Clarification Answers
+(Answering the AI's clarifying questions)
+
+LinkedIn URL: I have a full URL — I'll share it
+Projects section: No, skip projects for now
+Certifications: No certifications yet
+
+
+Prompt 3 — LinkedIn URL
+Provided the AI with my LinkedIn profile URL
+
+
+Prompt 4 — Portfolio Website Request
+Using the resume information above, create a modern single-page personal portfolio website with sections for 
+Hero, About, Education, Skills, Projects, Achievements, Contact, and Footer. Use attractive colors, 
+responsive design, and provide the complete HTML, CSS, and JavaScript in one file.
